@@ -1,0 +1,12 @@
+/* Estilos globales — minimalista */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #222;
+  background: #fafafa;
+  line-height: 1.5;
+}

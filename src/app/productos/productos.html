@@ -1,0 +1,46 @@
+<h2>Gestión de Productos</h2>
+
+<!-- Formulario con Two-Way Binding (ngModel) -->
+<form (ngSubmit)="guardar()">
+  <div>
+    <label>Nombre:</label>
+    <input type="text" name="nombre" [(ngModel)]="nombre" required />
+  </div>
+  <div>
+    <label>Precio:</label>
+    <input type="number" name="precio" [(ngModel)]="precio" required />
+  </div>
+  <div>
+    <label>Cantidad:</label>
+    <input type="number" name="cantidad" [(ngModel)]="cantidad" required />
+  </div>
+  <button type="submit">{{ idEnEdicion === null ? 'Guardar' : 'Actualizar' }}</button>
+</form>
+
+<!-- Tabla de productos generada con ngFor -->
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Precio</th>
+      <th>Cantidad</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let producto of productos">
+      <td>{{ producto.id }}</td>
+      <td>{{ producto.nombre }}</td>
+      <td>{{ producto.precio }}</td>
+      <td>{{ producto.cantidad }}</td>
+      <td>
+        <button (click)="editar(producto)">Editar</button>
+        <button (click)="eliminar(producto)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Total del inventario -->
+<p class="total"><strong>Total del inventario: {{ totalInventario }}</strong></p>
